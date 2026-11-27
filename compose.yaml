@@ -4,10 +4,10 @@ services:
     ports:
       - "127.0.0.1:3000:3000"
     environment:
-      MB_DB_FILE: /meta/metabase.db
+      MB_DB_FILE: /home/metabase/data/metabase.db
       MB_ANON_TRACKING_ENABLED: "false"
     volumes:
-      - metabase-state:/meta
+      - metabase-state:/home/metabase/data
       - ./data:/warehouse:ro
 volumes:
   metabase-state:
