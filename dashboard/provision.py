@@ -49,16 +49,20 @@ CHARTS = [
             "graph.metrics": ["requests"],
             "stackable.stack_type": "stacked",
         },
-        (0, 5, 14, 6),
+        (0, 5, 12, 7),
     ),
     (
         "Requests by time of day",
-        "row",
-        "SELECT lpad((floor(hour(opened_at)/4)::int*4)::varchar,2,'0') || ':00' AS block_start, count(*) AS requests"
+        "table",
+        "SELECT lpad((floor(hour(opened_at)/4)::int*4)::varchar,2,'0') || ':00' AS block_start, "
+        + ", ".join(
+            f'count(*) FILTER (WHERE isodow(opened_at) = {n}) AS "{label}"'
+            for n, label in enumerate(("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"), 1)
+        )
         + WHERE
         + "GROUP BY 1 ORDER BY 1",
-        {"graph.dimensions": ["block_start"], "graph.metrics": ["requests"]},
-        (14, 5, 10, 6),
+        {},
+        (12, 5, 12, 7),
     ),
 ]
 

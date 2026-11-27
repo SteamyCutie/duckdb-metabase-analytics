@@ -20,7 +20,7 @@ def main():
                     "value": ["QUEENS"],
                 },
                 {
-                    "type": "date/all-options",
+                    "type": "date/relative",
                     "target": ["dimension", ["template-tag", "period"]],
                     "value": "past30days",
                 },
@@ -50,9 +50,10 @@ def main():
             page.wait_for_function(
                 """() => [...document.querySelectorAll('[data-testid="dashcard"]')].filter(
               c => [...c.querySelectorAll('svg,canvas')].some(el=>el.getBoundingClientRect().width>120)
-            ).length >= 3""",
+            ).length >= 2""",
                 timeout=90000,
             )
+            page.get_by_text("00:00", exact=True).last.wait_for(timeout=60000)
             page.wait_for_timeout(1200)
             page.screenshot(path=str(out / f"{name}.png"), full_page=True)
         browser.close()
