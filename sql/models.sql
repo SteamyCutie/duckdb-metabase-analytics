@@ -4,6 +4,8 @@ SELECT trim(unique_key) AS request_id, try_cast(created_date AS TIMESTAMP) AS op
        nullif(trim(complaint_type), '') AS complaint_type
 FROM raw_input;
 
+DROP VIEW raw_input;
+
 CREATE TABLE fct_requests AS
 SELECT *, opened_at::DATE AS request_date,
        CASE WHEN closed_at >= opened_at THEN epoch(closed_at - opened_at) / 3600 END AS resolution_hours

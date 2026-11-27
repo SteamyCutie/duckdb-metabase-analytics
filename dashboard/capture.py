@@ -15,11 +15,13 @@ def main():
             [],
             [
                 {
+                    "id": "borough",
                     "type": "string/=",
                     "target": ["dimension", ["template-tag", "borough"]],
                     "value": ["QUEENS"],
                 },
                 {
+                    "id": "period",
                     "type": "date/relative",
                     "target": ["dimension", ["template-tag", "period"]],
                     "value": "past30days",
