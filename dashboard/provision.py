@@ -188,7 +188,7 @@ def provision():
                 "visualization_settings": {},
             }
         )
-    api("PUT", path, {"parameters": PARAMS, "dashcards": layout})
+    api("PUT", path, {"width": "full", "parameters": PARAMS, "dashcards": layout})
     return dash["id"], session, api
 
 
