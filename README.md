@@ -6,6 +6,8 @@ A DuckDB warehouse and an interactive Metabase dashboard for New York City Depar
 
 [View the Queens dashboard](dashboard/screenshots/queens.png) · [System architecture](docs/architecture.md) · [SQL models](sql/models.sql)
 
+The pictured collection covers October 29 through November 25, 2026. Of 18,230 source rows, 18,130 passed the location and request-field checks. Of those, 12,647 had a usable close time, averaging 82.7 hours. Both dashboard screenshots use the same collection.
+
 ## Start the platform
 
 Use Python 3.11+ and Docker with Compose. From the repository root, create a virtual environment and activate it (`source .venv/bin/activate` on macOS/Linux or `.\.venv\Scripts\Activate.ps1` on Windows).
