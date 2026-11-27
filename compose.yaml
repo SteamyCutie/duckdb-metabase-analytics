@@ -1,0 +1,13 @@
+services:
+  metabase:
+    image: ghcr.io/motherduckdb/metabase-duckdb:0.63.17-duckdb1.5.6.0
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      MB_DB_FILE: /meta/metabase.db
+      MB_ANON_TRACKING_ENABLED: "false"
+    volumes:
+      - metabase-state:/meta
+      - ./data:/warehouse:ro
+volumes:
+  metabase-state:
